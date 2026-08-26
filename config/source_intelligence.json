@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "synthetic_template": true,
+  "purpose": "Illustrative source-intelligence allowlist for the public showcase. Example domains are placeholders and are not fetched by the offline demo.",
+  "max_source_intelligence_articles_per_run": 4,
+  "max_articles_per_source_per_run": 1,
+  "lookback_days": 3,
+  "performance_policy": {
+    "rank_sources_by": ["forward_usefulness", "methodology_transparency", "horizon_match"],
+    "rules": [
+      "Never invent a source win rate.",
+      "Treat opinion as context rather than documented fact.",
+      "Require a timestamp and URL for any source that affects a paper allocation."
+    ],
+    "default_for_unscored_sources": {
+      "published_win_rate_available": false,
+      "published_average_return_available": false,
+      "published_stock_score_available": false,
+      "published_metric_confidence": "none",
+      "use_our_forward_tested_source_score": true
+    }
+  },
+  "use_policy": {
+    "allowed_uses": ["reasoning inspiration", "risk questions", "catalyst framing"],
+    "disallowed_uses": ["copy-trading", "overriding data-quality rules", "treating opinion as fact"],
+    "required_output_when_used": ["source id", "URL", "timestamp", "effect on confidence"]
+  },
+  "sources": [
+    {
+      "id": "example_macro_calendar",
+      "name": "Example macro calendar",
+      "url": "https://example.com/macro",
+      "rss": "https://example.com/macro/feed.xml",
+      "source_type": "calendar",
+      "trust_tier": "template_primary",
+      "best_for": ["scheduled macro events"],
+      "notes": "Reserved example URL; replace only in a reviewed private deployment."
+    },
+    {
+      "id": "example_issuer_filings",
+      "name": "Example issuer filings",
+      "url": "https://example.com/filings",
+      "rss": "",
+      "source_type": "primary_documents",
+      "trust_tier": "template_primary",
+      "best_for": ["company disclosures"],
+      "notes": "Reserved example URL."
+    },
+    {
+      "id": "example_market_structure",
+      "name": "Example market structure notes",
+      "url": "https://example.com/structure",
+      "rss": "https://example.com/structure/feed.xml",
+      "source_type": "research_blog",
+      "trust_tier": "template_secondary",
+      "best_for": ["breadth", "liquidity"],
+      "notes": "Illustrative secondary source."
+    },
+    {
+      "id": "example_sector_research",
+      "name": "Example sector research",
+      "url": "https://example.com/sectors",
+      "rss": "",
+      "source_type": "sector_research",
+      "trust_tier": "template_secondary",
+      "best_for": ["sector context"],
+      "notes": "Illustrative secondary source."
+    },
+    {
+      "id": "example_rates_monitor",
+      "name": "Example rates monitor",
+      "url": "https://example.com/rates",
+      "rss": "https://example.com/rates/feed.xml",
+      "source_type": "macro_data",
+      "trust_tier": "template_primary",
+      "best_for": ["rates context"],
+      "notes": "Reserved example URL."
+    },
+    {
+      "id": "example_earnings_calendar",
+      "name": "Example earnings calendar",
+      "url": "https://example.com/earnings",
+      "rss": "",
+      "source_type": "calendar",
+      "trust_tier": "template_primary",
+      "best_for": ["scheduled earnings"],
+      "notes": "Reserved example URL."
+    },
+    {
+      "id": "example_sentiment",
+      "name": "Example sentiment digest",
+      "url": "https://example.com/sentiment",
+      "rss": "https://example.com/sentiment/feed.xml",
+      "source_type": "sentiment_context",
+      "trust_tier": "template_low",
+      "best_for": ["crowding questions"],
+      "notes": "Never use as standalone evidence."
+    },
+    {
+      "id": "example_risk_monitor",
+      "name": "Example risk monitor",
+      "url": "https://example.com/risk",
+      "rss": "",
+      "source_type": "risk_research",
+      "trust_tier": "template_secondary",
+      "best_for": ["invalidation questions"],
+      "notes": "Illustrative secondary source."
+    },
+    {
+      "id": "example_scored_source_a",
+      "name": "Example scored source A",
+      "url": "https://example.com/score-a",
+      "rss": "",
+      "source_type": "scored_research",
+      "trust_tier": "template_scored",
+      "best_for": ["horizon comparison"],
+      "performance_tracking": {
+        "published_stock_score_available": true,
+        "published_win_rate_available": false,
+        "metric_names": ["Example Score"],
+        "metric_scope": "ticker-level",
+        "published_metric_confidence": "synthetic_template"
+      },
+      "notes": "Schema example only; contains no real score."
+    },
+    {
+      "id": "example_scored_source_b",
+      "name": "Example scored source B",
+      "url": "https://example.com/score-b",
+      "rss": "",
+      "source_type": "scored_research",
+      "trust_tier": "template_scored",
+      "best_for": ["risk/reward comparison"],
+      "performance_tracking": {
+        "published_stock_score_available": true,
+        "published_win_rate_available": false,
+        "metric_names": ["Example Risk Score"],
+        "metric_scope": "ticker-level",
+        "published_metric_confidence": "synthetic_template"
+      },
+      "notes": "Schema example only; contains no real score."
+    }
+  ]
+}

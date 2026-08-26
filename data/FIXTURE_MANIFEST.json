@@ -1,0 +1,19 @@
+{
+  "fixture_kind": "independently_invented_synthetic",
+  "contains_provider_data": false,
+  "contains_model_outputs": false,
+  "contains_operational_history": false,
+  "scenario_date": "2040-01-03",
+  "files": [
+    "baseline_open_close.csv",
+    "daily_market.jsonl",
+    "historical_daily.jsonl",
+    "learning_state.json",
+    "performance.csv",
+    "portfolio_events.jsonl",
+    "portfolio_state.json",
+    "predictions.jsonl",
+    "reviews.jsonl",
+    "skipped_sessions.jsonl"
+  ]
+}

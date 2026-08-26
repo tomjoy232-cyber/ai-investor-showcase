@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Investor — Synthetic Showcase</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Paper-only engineering showcase</p>
+        <h1>AI Investor</h1>
+      </div>
+      <div class="header-meta">
+        <span id="generatedAt">Loading...</span>
+        <button id="refreshButton" type="button" aria-label="Refresh dashboard">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+    </header>
+
+    <aside class="showcase-banner" aria-label="Synthetic data notice">
+      <strong>Synthetic demonstration data</strong>
+      <span>All displayed market values, forecasts and results are independently invented fixtures—not historical performance or investment advice.</span>
+    </aside>
+
+    <main>
+      <nav class="tab-nav" aria-label="Dashboard sections">
+        <button class="tab-button active" type="button" data-tab-target="overview">Overview</button>
+        <button class="tab-button" type="button" data-tab-target="evaluation">Evaluation</button>
+        <button class="tab-button" type="button" data-tab-target="positions">Positions</button>
+        <button class="tab-button" type="button" data-tab-target="learning">Learning</button>
+        <button class="tab-button" type="button" data-tab-target="sources">Sources</button>
+        <button class="tab-button" type="button" data-tab-target="audit">Audit</button>
+      </nav>
+
+      <div class="tab-panel active" data-tab-panel="overview">
+        <section class="metric-grid" id="metricGrid" aria-label="At a glance metrics"></section>
+
+        <section class="layout-primary">
+          <article class="panel performance-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Invented £100 scenario</p>
+                <h2>Synthetic capital path</h2>
+              </div>
+              <div class="legend">
+                <span><i class="swatch teal"></i>Capital</span>
+                <span><i class="swatch amber"></i>After AI cost</span>
+              </div>
+            </div>
+            <div id="capitalChart" class="line-chart" role="img" aria-label="Capital after each completed session"></div>
+          </article>
+
+          <article class="panel day-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Fixture session</p>
+                <h2>Synthetic P/L path</h2>
+              </div>
+            </div>
+            <div id="dailyBars" class="bar-list"></div>
+          </article>
+        </section>
+
+        <section class="layout-secondary">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Synthetic cost path</p>
+                <h2>Fixture P/L against example AI cost</h2>
+              </div>
+            </div>
+            <div id="costEdge" class="cost-edge"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Data quality</p>
+                <h2>Feed and coverage status</h2>
+              </div>
+            </div>
+            <div id="dataQuality" class="data-quality"></div>
+          </article>
+        </section>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="evaluation">
+        <section class="layout-secondary">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Fixture evaluation</p>
+                <h2>Benchmark and cost calculations</h2>
+              </div>
+            </div>
+            <div id="benchmarkDiagnostics" class="diagnostic-grid"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Readiness guardrail</p>
+                <h2>Operational evidence score</h2>
+              </div>
+            </div>
+            <div id="readinessScore" class="readiness-panel"></div>
+          </article>
+        </section>
+
+        <section class="layout-secondary">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Wider universe</p>
+                <h2>Watchlist discovery impact</h2>
+              </div>
+            </div>
+            <div id="watchlistImpact" class="watchlist-impact"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Up to 25-stock board</p>
+                <h2>Candidate coverage</h2>
+              </div>
+            </div>
+            <div id="candidateBoard" class="candidate-board"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Multi-day book</p>
+              <h2>Managed portfolio P/L</h2>
+            </div>
+          </div>
+          <div id="managedPortfolio" class="managed-portfolio"></div>
+        </section>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="positions">
+        <section class="layout-secondary">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Open shadow book</p>
+                <h2>Held or reduced ideas</h2>
+              </div>
+              <button id="quoteButton" type="button">Update quotes</button>
+            </div>
+            <div id="positions" class="positions"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Forecast quality</p>
+                <h2>Latest session</h2>
+              </div>
+            </div>
+            <div id="forecastTable" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Holding thesis tracker</p>
+              <h2>Shadow thesis lifecycle</h2>
+            </div>
+          </div>
+          <div id="holdingTheses" class="holding-theses"></div>
+        </section>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="learning">
+        <section class="layout-secondary">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">How the AI is adapting</p>
+                <h2>Learning timeline</h2>
+              </div>
+            </div>
+            <div id="learningTimeline" class="timeline"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Calibration memory</p>
+                <h2>Empirical buckets</h2>
+              </div>
+            </div>
+            <div id="stateBlocks" class="state-blocks"></div>
+          </article>
+        </section>
+
+        <section class="layout-secondary">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Decision quality</p>
+                <h2>Why calls worked or failed</h2>
+              </div>
+            </div>
+            <div id="decisionQuality" class="quality-grid"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Calibration</p>
+                <h2>Confidence vs hit rate</h2>
+              </div>
+            </div>
+            <div id="calibrationChart" class="calibration-chart"></div>
+          </article>
+        </section>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="sources">
+        <section class="layout-secondary">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Source usefulness</p>
+                <h2>Did cited sources help?</h2>
+              </div>
+            </div>
+            <div id="sourceUsefulness" class="source-usefulness"></div>
+          </article>
+
+          <article class="panel source-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Daily source intelligence</p>
+                <h2>Trader and investor updates</h2>
+              </div>
+              <div class="source-actions">
+                <span id="sourceUpdatedAt" class="muted">Not checked yet</span>
+                <button id="sourceRefreshButton" type="button">Refresh posts</button>
+              </div>
+            </div>
+            <div id="latestSourcePosts" class="source-posts"></div>
+          </article>
+        </section>
+
+        <section class="panel source-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Source watchlist</p>
+              <h2>Configured feeds</h2>
+            </div>
+          </div>
+          <div id="sourceCards" class="source-cards"></div>
+        </section>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="audit">
+        <section class="panel detail-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Audit trail</p>
+              <h2>Completed days</h2>
+            </div>
+          </div>
+          <div id="dayCards" class="day-cards"></div>
+        </section>
+      </div>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{"date":"2040-01-02","symbol":"AAPL","open":10.0,"high":10.6,"low":9.8,"close":10.4,"volume":1000.0,"provider":"Synthetic fixture","synthetic":true}
+{"date":"2040-01-03","symbol":"AAPL","open":10.5,"high":11.0,"low":10.3,"close":10.8,"volume":1200.0,"provider":"Synthetic fixture","synthetic":true}
+{"date":"2040-01-02","symbol":"MSFT","open":20.0,"high":20.2,"low":19.6,"close":19.8,"volume":900.0,"provider":"Synthetic fixture","synthetic":true}
+{"date":"2040-01-03","symbol":"MSFT","open":19.7,"high":19.9,"low":19.2,"close":19.4,"volume":1100.0,"provider":"Synthetic fixture","synthetic":true}
+{"date":"2040-01-02","symbol":"JPM","open":30.0,"high":30.3,"low":29.5,"close":29.7,"volume":800.0,"provider":"Synthetic fixture","synthetic":true}
+{"date":"2040-01-03","symbol":"JPM","open":29.8,"high":30.0,"low":29.4,"close":29.6,"volume":950.0,"provider":"Synthetic fixture","synthetic":true}
+{"date":"2040-01-02","symbol":"XOM","open":40.0,"high":40.5,"low":39.8,"close":40.2,"volume":700.0,"provider":"Synthetic fixture","synthetic":true}
+{"date":"2040-01-03","symbol":"XOM","open":40.3,"high":40.6,"low":39.8,"close":40.0,"volume":850.0,"provider":"Synthetic fixture","synthetic":true}
+{"date":"2040-01-02","symbol":"LLY","open":50.0,"high":50.2,"low":49.3,"close":49.5,"volume":600.0,"provider":"Synthetic fixture","synthetic":true}
+{"date":"2040-01-03","symbol":"LLY","open":49.6,"high":49.8,"low":49.2,"close":49.4,"volume":750.0,"provider":"Synthetic fixture","synthetic":true}

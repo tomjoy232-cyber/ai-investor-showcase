@@ -1,0 +1,160 @@
+# NON-RUNNABLE ARCHITECTURE SKETCH: intentionally outside .github/workflows.
+# Do not copy this file into an active workflow. The public repository omits
+# the operational preflight, bootstrap state and private data contract that a
+# real deployment requires. It exists only to show job/permission separation.
+name: AI Investor (non-runnable private architecture sketch)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Run mode
+        required: true
+        default: premarket
+        type: choice
+        options:
+          - check
+          - bootstrap
+          - premarket
+          - late-start
+          - postmarket
+          - source-refresh
+
+concurrency:
+  group: ai-investor-ledger
+  # Serialize every mode that can update the shared append-only ledgers.
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    # Deliberately inert even if someone copies this sketch into .github/workflows.
+    if: ${{ false && github.ref_name == github.event.repository.default_branch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      RUN_MODE: ${{ inputs.mode }}
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-5.6-terra' }}
+    steps:
+      - id: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+
+      - name: Run offline unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Validate configuration
+        run: python scripts/preflight.py
+
+      - name: Run agent
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          REPORT_TO_EMAIL: ${{ secrets.REPORT_TO_EMAIL }}
+        run: python scripts/cloud_agent.py "$RUN_MODE"
+
+      - name: Validate resulting ledgers
+        run: python scripts/preflight.py
+
+      - name: Package generated state
+        run: tar -czf "$RUNNER_TEMP/paper-state.tgz" LEARNINGS.md data reports
+
+      - name: Upload generated state
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: paper-state
+          path: ${{ runner.temp }}/paper-state.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Package durable provider budget journal
+        if: ${{ always() && steps.checkout.outcome == 'success' }}
+        run: |
+          budget_stage="$RUNNER_TEMP/provider-budget"
+          mkdir -p "$budget_stage/data"
+          if [ -f data/provider_requests.jsonl ]; then
+            cp data/provider_requests.jsonl "$budget_stage/data/"
+          fi
+          tar -czf "$RUNNER_TEMP/provider-budget.tgz" -C "$budget_stage" .
+
+      - name: Upload durable provider budget journal
+        if: ${{ always() && steps.checkout.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: provider-budget
+          path: ${{ runner.temp }}/provider-budget.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  persist:
+    needs: analyze
+    if: ${{ false && always() && github.ref_name == github.event.repository.default_branch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      RUN_MODE: ${{ inputs.mode }}
+      ANALYZE_RESULT: ${{ needs.analyze.result }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+
+      - name: Download durable provider budget journal
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: provider-budget
+          path: ${{ runner.temp }}
+
+      - name: Apply durable provider budget journal
+        run: tar -xzf "$RUNNER_TEMP/provider-budget.tgz"
+
+      - name: Download generated state
+        if: ${{ needs.analyze.result == 'success' }}
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: paper-state
+          path: ${{ runner.temp }}
+
+      - name: Apply generated state
+        if: ${{ needs.analyze.result == 'success' }}
+        run: tar -xzf "$RUNNER_TEMP/paper-state.tgz"
+
+      - name: Persist state
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain --untracked-files=normal)" ]; then
+            echo "No state change"
+            exit 0
+          fi
+          git config user.name "ai-investor-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LEARNINGS.md data/ reports/
+          if [ "$ANALYZE_RESULT" = "success" ]; then
+            commit_message="AI Investor ${RUN_MODE} $(date -u +%F)"
+          else
+            commit_message="Reserve AI Investor provider quota $(date -u +%F)"
+          fi
+          git commit -m "$commit_message"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && \
+              git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            echo "Persist attempt ${attempt} failed; retrying after rebase/backoff"
+            git rebase --abort || true
+            sleep $((attempt * 10))
+          done
+          echo "Failed to persist AI Investor state after retries"
+          exit 1

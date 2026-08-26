@@ -1,0 +1,60 @@
+{
+  "applied_review_ids": [
+    "postmarket-2040-01-03"
+  ],
+  "base_currency": "GBP",
+  "cash_gbp": 70.1523,
+  "equity_gbp": 100.876,
+  "last_market_date": "2040-01-03",
+  "last_updated": "2040-01-03T22:00:00+00:00",
+  "mode": "managed_paper_portfolio",
+  "notes": "Independently invented carried-paper state; daily trading costs are evaluated separately.",
+  "open_positions": [
+    {
+      "daily_invalidation_condition": "Invalidate the synthetic thesis below 10.20.",
+      "daily_trade_thesis": "Invented relative-strength scenario used to exercise the long path.",
+      "direction": "LONG",
+      "entry_price": 10.5,
+      "intended_holding_days": 3,
+      "invalidation_condition": "Invalidate the synthetic thesis below 10.20.",
+      "last_price": 10.8,
+      "latest_action": "HOLD",
+      "multi_day_portfolio_thesis": "Invented relative-strength scenario used to exercise the long path.",
+      "opened_market_date": "2040-01-03",
+      "portfolio_invalidation_condition": "Invalidate the synthetic thesis below 10.20.",
+      "position_id": "AAPL-LONG-2040-01-03",
+      "remaining_notional_gbp": 20.0,
+      "same_day_confirmation": "",
+      "sector": "Technology",
+      "signed_return_since_entry": 0.02857143,
+      "symbol": "AAPL",
+      "thesis": "Invented relative-strength scenario used to exercise the long path.",
+      "unrealized_pnl_gbp": 0.5714
+    },
+    {
+      "daily_invalidation_condition": "Invalidate the synthetic short above 20.10.",
+      "daily_trade_thesis": "Invented relative-weakness scenario used to exercise the short path.",
+      "direction": "SHORT",
+      "entry_price": 19.7,
+      "intended_holding_days": 2,
+      "invalidation_condition": "Invalidate the synthetic short above 20.10.",
+      "last_price": 19.4,
+      "latest_action": "REDUCE",
+      "multi_day_portfolio_thesis": "Invented relative-weakness scenario used to exercise the short path.",
+      "opened_market_date": "2040-01-03",
+      "portfolio_invalidation_condition": "Invalidate the synthetic short above 20.10.",
+      "position_id": "MSFT-SHORT-2040-01-03",
+      "remaining_notional_gbp": 10.0,
+      "same_day_confirmation": "",
+      "sector": "Technology",
+      "signed_return_since_entry": 0.01522843,
+      "symbol": "MSFT",
+      "thesis": "Invented relative-weakness scenario used to exercise the short path.",
+      "unrealized_pnl_gbp": 0.1523
+    }
+  ],
+  "realized_pnl_gbp": 0.1523,
+  "schema_version": 2,
+  "synthetic": true,
+  "unrealized_pnl_gbp": 0.7237
+}

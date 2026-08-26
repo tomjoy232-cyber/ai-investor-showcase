@@ -1,0 +1,131 @@
+{
+  "by_confidence": {
+    "55-59": {
+      "brier_sum": 0.9974000000000001,
+      "forecasts": 4,
+      "hit_rate": 0.5,
+      "hits": 2,
+      "mean_brier": 0.24935000000000002,
+      "mean_signed_return": 0.0029822319174852563,
+      "signed_return_sum": 0.011928927669941025
+    },
+    "60-65": {
+      "brier_sum": 0.16000000000000003,
+      "forecasts": 1,
+      "hit_rate": 1.0,
+      "hits": 1,
+      "mean_brier": 0.16000000000000003,
+      "mean_signed_return": 0.028571428571428692,
+      "signed_return_sum": 0.028571428571428692
+    }
+  },
+  "by_direction": {
+    "LONG": {
+      "brier_sum": 0.7874000000000001,
+      "forecasts": 3,
+      "hit_rate": 0.3333333333333333,
+      "hits": 1,
+      "mean_brier": 0.2624666666666667,
+      "mean_signed_return": 0.00594258703697977,
+      "signed_return_sum": 0.01782776111093931
+    },
+    "SHORT": {
+      "brier_sum": 0.37,
+      "forecasts": 2,
+      "hit_rate": 1.0,
+      "hits": 2,
+      "mean_brier": 0.185,
+      "mean_signed_return": 0.011336297565215203,
+      "signed_return_sum": 0.022672595130430406
+    }
+  },
+  "by_sector": {
+    "Energy": {
+      "brier_sum": 0.19359999999999997,
+      "forecasts": 1,
+      "hit_rate": 1.0,
+      "hits": 1,
+      "mean_brier": 0.19359999999999997,
+      "mean_signed_return": 0.007444168734491274,
+      "signed_return_sum": 0.007444168734491274
+    },
+    "Financials": {
+      "brier_sum": 0.32489999999999997,
+      "forecasts": 1,
+      "hit_rate": 0.0,
+      "hits": 0,
+      "mean_brier": 0.32489999999999997,
+      "mean_signed_return": -0.006711409395973145,
+      "signed_return_sum": -0.006711409395973145
+    },
+    "Healthcare": {
+      "brier_sum": 0.30250000000000005,
+      "forecasts": 1,
+      "hit_rate": 0.0,
+      "hits": 0,
+      "mean_brier": 0.30250000000000005,
+      "mean_signed_return": -0.0040322580645162365,
+      "signed_return_sum": -0.0040322580645162365
+    },
+    "Technology": {
+      "brier_sum": 0.33640000000000003,
+      "forecasts": 2,
+      "hit_rate": 1.0,
+      "hits": 2,
+      "mean_brier": 0.16820000000000002,
+      "mean_signed_return": 0.021899927483683912,
+      "signed_return_sum": 0.043799854967367824
+    }
+  },
+  "by_symbol": {
+    "AAPL": {
+      "brier_sum": 0.16000000000000003,
+      "forecasts": 1,
+      "hit_rate": 1.0,
+      "hits": 1,
+      "mean_brier": 0.16000000000000003,
+      "mean_signed_return": 0.028571428571428692,
+      "signed_return_sum": 0.028571428571428692
+    },
+    "JPM": {
+      "brier_sum": 0.32489999999999997,
+      "forecasts": 1,
+      "hit_rate": 0.0,
+      "hits": 0,
+      "mean_brier": 0.32489999999999997,
+      "mean_signed_return": -0.006711409395973145,
+      "signed_return_sum": -0.006711409395973145
+    },
+    "LLY": {
+      "brier_sum": 0.30250000000000005,
+      "forecasts": 1,
+      "hit_rate": 0.0,
+      "hits": 0,
+      "mean_brier": 0.30250000000000005,
+      "mean_signed_return": -0.0040322580645162365,
+      "signed_return_sum": -0.0040322580645162365
+    },
+    "MSFT": {
+      "brier_sum": 0.17640000000000003,
+      "forecasts": 1,
+      "hit_rate": 1.0,
+      "hits": 1,
+      "mean_brier": 0.17640000000000003,
+      "mean_signed_return": 0.015228426395939132,
+      "signed_return_sum": 0.015228426395939132
+    },
+    "XOM": {
+      "brier_sum": 0.19359999999999997,
+      "forecasts": 1,
+      "hit_rate": 1.0,
+      "hits": 1,
+      "mean_brier": 0.19359999999999997,
+      "mean_signed_return": 0.007444168734491274,
+      "signed_return_sum": 0.007444168734491274
+    }
+  },
+  "completed_sessions": 1,
+  "cumulative_net_pnl_gbp": 0.8359970993473564,
+  "last_updated_market_date": "2040-01-03",
+  "synthetic": true
+}

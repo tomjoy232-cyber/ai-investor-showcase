@@ -1,0 +1,197 @@
+{
+  "version": 2,
+  "showcase": {
+    "synthetic_data_only": true,
+    "fixture_manifest": "data/FIXTURE_MANIFEST.json",
+    "performance_claims_allowed": false,
+    "note": "Public showcase mode. Bundled values are independently invented fixtures and must not be interpreted as market history or performance."
+  },
+  "base_currency": "GBP",
+  "starting_capital_gbp": 100.0,
+  "portfolio": {
+    "forecast_count": 5,
+    "maximum_active_positions": 5,
+    "notional_per_pick_gbp": 20.0,
+    "allocation_mode": "ai_discretionary_guardrailed",
+    "fallback_allocation_mode": "equal_weight",
+    "maximum_position_pct": 35.0,
+    "maximum_sector_pct": 50.0,
+    "minimum_position_pct": 5.0,
+    "maximum_total_allocation_pct": 100.0,
+    "record_equal_weight_benchmark": true,
+    "allow_cash": true,
+    "learning_probe": {
+      "enabled": true,
+      "purpose": "Prevent the paper-learning loop from starving when the model repeatedly returns all-cash days. Applies only to the daily paper benchmark after normal guardrails produce zero allocations.",
+      "target_positions": 2,
+      "allocation_pct_per_position": 5.0,
+      "maximum_total_allocation_pct": 10.0,
+      "minimum_confidence_pct": 52.0,
+      "core_universe_only": true,
+      "requires_model_data_quality": true,
+      "requires_provider_data_quality": true,
+      "paper_only": true
+    },
+    "allowed_directions": ["LONG", "SHORT"],
+    "round_trip_cost_bps": 10,
+    "fx_method": "GBP-neutral percentage-return simulation",
+    "entry": "Finnhub quote regular-session open field",
+    "exit": "Finnhub quote current/close field after the regular session"
+  },
+  "openai_cost_reporting": {
+    "usd_to_gbp": 0.75,
+    "web_search_usd_per_call": 0.01,
+    "dashboard_adjustment_factor": 1.0,
+    "dashboard_adjustment_reason": "Neutral synthetic-showcase default; no private usage observation is bundled.",
+    "pricing_verified_date": null,
+    "note": "Example assumptions only. A private operator must verify current model prices and FX before use."
+  },
+  "shadow_position_training": {
+    "enabled": true,
+    "minimum_holding_days": 1,
+    "maximum_holding_days": 252,
+    "allowed_actions": ["HOLD", "REDUCE", "CLOSE"],
+    "accounting_policy": "Daily open-to-close scoring remains the primary benchmark. A separate managed paper portfolio carries, reduces, or closes paper positions according to postmarket review actions.",
+    "capital_effect": "managed_paper_portfolio"
+  },
+  "managed_paper_portfolio": {
+    "enabled": true,
+    "state_file": "data/portfolio_state.json",
+    "event_ledger": "data/portfolio_events.jsonl",
+    "allow_overnight_holds": true,
+    "reduce_fraction": 0.5,
+    "starting_policy": "Initialize from the latest completed daily paper balance and do not backfill historical shadow decisions.",
+    "paper_only": true
+  },
+  "candidate_prescreen": {
+    "enabled": true,
+    "purpose": "Low-cost deterministic scorecard that ranks the 10-symbol core universe plus a small rotating opportunity-discovery slice before the OpenAI reasoning call. It reduces token waste by making OpenAI review a concise shortlist rather than rediscovering basic momentum, relative-strength, volatility, and historical-learning signals.",
+    "max_symbols_for_deep_ai_reasoning": 25,
+    "advisory_only": true,
+    "allow_ai_override_with_documented_evidence": true,
+    "source_quality_rules": {
+      "prefer_live_tracked_metrics": true,
+      "penalize_backtest_only_claims": true,
+      "require_horizon_match": true,
+      "require_same_day_breadth_confirmation_for_small_cap_allocations": true,
+      "score_horizon_mismatch_as_hold_context_not_day_trade": true,
+      "require_price_source_catalyst_agreement_for_large_allocation": true,
+      "stale_catalyst_penalty_hours": 24
+    },
+    "weights": {
+      "multi_horizon_momentum": 0.26,
+      "relative_strength_vs_spy": 0.21,
+      "gap_context": 0.12,
+      "volatility_risk": 0.14,
+      "empirical_learning": 0.17,
+      "source_relevance": 0.1
+    },
+    "notes": "Scores are not trading instructions. They are an input hygiene layer: prefer high score plus fresh evidence; avoid spending model effort on low-score names unless there is a timely, citable catalyst."
+  },
+  "opportunity_discovery": {
+    "enabled": true,
+    "phase": "watchlist_observe_then_allocate",
+    "purpose": "Expand the AI's opportunity set without jumping straight to an expensive/noisy full-market scan. Each run adds a small, liquid, rotating watchlist slice to the deterministic prescreen and AI prompt while preserving the 10-symbol core benchmark.",
+    "max_daily_watchlist_symbols": 5,
+    "priority_symbols": ["TSLA", "META", "GOOGL"],
+    "max_watchlist_candidates_in_prompt": 5,
+    "allow_watchlist_allocations_after_completed_sessions": 20,
+    "history_source": "Alpha Vantage TIME_SERIES_DAILY compact for the selected daily slice only",
+    "allocation_policy": "Before the completed-session threshold, watchlist names may be forecast and scored for learning but are forced to zero new allocation. After the threshold, they may receive paper allocation only if the same data-quality, confidence, catalyst, sector, and sizing guardrails pass.",
+    "watchlist": [
+      "TSLA", "META", "GOOGL", "AMD", "AVGO", "NFLX", "COST", "WMT", "HD", "DIS",
+      "UNH", "BAC", "CVX", "CRM", "ORCL", "ADBE", "INTC", "MU", "PLTR", "COIN",
+      "UBER", "NKE", "V", "MA", "GS", "MS", "BA", "CAT", "DE", "SMH"
+    ]
+  },
+  "finnhub_expanded_discovery": {
+    "enabled": true,
+    "purpose": "Use Finnhub quote and daily candle capacity to add a second rotating discovery slice after the Alpha Vantage-backed 15-symbol board. These names can be ranked and forecast, but remain lower data-quality than Alpha Vantage-backed candidates until enough comparable history is collected.",
+    "max_daily_symbols": 10,
+    "history_source": "Finnhub stock/candle daily bars for the selected daily slice only",
+    "minimum_history_sessions": 60,
+    "allocation_policy": "Finnhub-expanded candidates may be selected for forecast and scoring, but new allocation is blocked until provider-quality rules are explicitly relaxed after evaluation."
+  },
+  "testing_milestones": {
+    "completed_trading_sessions": [20, 60, 120, 252],
+    "decision_review_on_or_after": "2040-11-30",
+    "minimum_sessions_for_initial_verdict": 60,
+    "maximum_acceptable_drawdown_pct": 10.0,
+    "require_positive_all_in_pnl": true,
+    "require_positive_excess_vs_spy": true,
+    "note": "Milestone reports use existing ledgers and add no OpenAI calls."
+  },
+  "universe": [
+    "SPY", "QQQ", "IWM",
+    "AAPL", "MSFT", "NVDA", "AMZN",
+    "JPM", "XOM", "LLY"
+  ],
+  "symbol_sectors": {
+    "SPY": "Broad market", "QQQ": "Broad market", "IWM": "Broad market", "DIA": "Broad market",
+    "AAPL": "Technology", "MSFT": "Technology", "NVDA": "Technology", "AVGO": "Technology",
+    "AMD": "Technology", "CRM": "Technology", "ORCL": "Technology", "ADBE": "Technology",
+    "INTC": "Technology", "MU": "Technology", "PLTR": "Technology", "SMH": "Technology",
+    "AMZN": "Consumer", "TSLA": "Consumer", "WMT": "Consumer", "COST": "Consumer",
+    "HD": "Consumer", "DIS": "Communication", "UBER": "Consumer", "NKE": "Consumer",
+    "GOOGL": "Communication", "META": "Communication", "NFLX": "Communication",
+    "JPM": "Financials", "BAC": "Financials", "V": "Financials", "MA": "Financials",
+    "GS": "Financials", "MS": "Financials", "COIN": "Financials",
+    "XOM": "Energy", "CVX": "Energy",
+    "BA": "Industrials", "CAT": "Industrials", "DE": "Industrials",
+    "UNH": "Healthcare", "LLY": "Healthcare"
+  },
+  "selection_rules": {
+    "minimum_forecast_confidence_pct": 50,
+    "minimum_allocation_confidence_pct": 55,
+    "maximum_confidence_pct": 82,
+    "warmup_completed_sessions": 20,
+    "warmup_maximum_confidence_pct": 65,
+    "maximum_picks_per_sector": 2,
+    "prefer_liquid_symbols": true,
+    "require_bull_case_and_bear_case": true,
+    "abstain_if_data_is_incomplete": true
+  },
+  "feature_weights": {
+    "market_regime": 0.25,
+    "multi_horizon_momentum": 0.25,
+    "gap_and_premarket_context": 0.15,
+    "relative_strength": 0.15,
+    "scheduled_catalysts": 0.1,
+    "recent_learning_evidence": 0.1
+  },
+  "learning_policy": {
+    "minimum_observations_to_promote": 20,
+    "maximum_weight_change_per_review": 0.03,
+    "confidence_target": "calibrated empirical probability, not conviction language",
+    "primary_metrics": [
+      "directional_hit_rate",
+      "paper_pnl_gbp",
+      "brier_score",
+      "log_loss",
+      "confidence_calibration_gap",
+      "excess_pnl_vs_spy_gbp",
+      "maximum_drawdown_pct"
+    ],
+    "promotion_gates": {
+      "minimum_live_sessions_for_weight_change": 20,
+      "minimum_data_coverage_pct": 95,
+      "must_report_net_of_costs": true,
+      "must_compare_with_spy_and_cash": true,
+      "never_promote_from_historical_seed_only": true
+    }
+  },
+  "data_quality": {
+    "providers": {
+      "historical_daily": "Alpha Vantage TIME_SERIES_DAILY compact",
+      "current_quotes_and_calendar": "Finnhub"
+    },
+    "alpha_vantage_daily_request_budget": 15,
+    "alpha_vantage_free_daily_limit": 25,
+    "finnhub_quote_request_budget": 60,
+    "finnhub_daily_candle_request_budget": 10,
+    "finnhub_request_pause_seconds": 0.05,
+    "build_repository_history": true,
+    "disclose_actual_provider": true,
+    "quote_freshness_policy": "record provider timestamp; previous close is historical context, not a live premarket quote"
+  }
+}
